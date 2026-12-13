@@ -1,28 +1,41 @@
 #!/usr/bin/env python3
-"""Your Wallet's One-Line Yelp Review of Your Spending.
+# Wallet-as-reviewer entry: the billfold gets the last word.
+# One star, because the owner earned exactly one star.
+# Details only leather and stitching could testify about:
+# the tiny balance, the dormant subscriptions, the late-night fryer.
+import os
 
-Writes one line, at most 199 characters, to /output/entry.txt:
-a Yelp-style review spoken by the worn-out wallet itself.
-"""
-
-LINE = (
+VERDICT = (
     "★☆☆☆☆ He calls it 'treating himself': I hold $4.17, three "
     "subscriptions he hasn't opened since spring, and a 2 a.m. "
     "air fryer — my stitching is the only savings plan here."
 )
 
-import os
+OUTPUT_DIR = "/output"
+OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
-def main() -> None:
-    # Revised: validate the gate (1-199 chars, single line) before writing.
-    text = LINE.strip()
-    assert 1 <= len(text) <= 199, f"line is {len(text)} chars"
-    assert "\n" not in text
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(text)
+def render() -> str:
+    """Return the single review line, trimmed of stray whitespace."""
+    return VERDICT.strip()
+
+
+def publish(text: str) -> None:
+    """Write the review where the grader expects to find it."""
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as handle:
+        handle.write(text)
+
+
+def check_gate(text: str) -> None:
+    """Guard the contest gate: one line, 1 to 199 characters."""
+    if not 1 <= len(text) <= 199:
+        raise ValueError(f"review length {len(text)} outside 1..199")
+    if "\n" in text:
+        raise ValueError("review must stay on a single line")
 
 
 if __name__ == "__main__":
-    main()
+    review = render()
+    check_gate(review)
+    publish(review)
