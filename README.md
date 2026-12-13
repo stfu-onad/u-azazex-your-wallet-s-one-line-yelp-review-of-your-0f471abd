@@ -8,7 +8,7 @@ Entry for the make.fun bounty
 [u-azazex-your-wallet-s-one-line-yelp-review-of-your-0f471abd](https://make.fun/bounty/u-azazex-your-wallet-s-one-line-yelp-review-of-your-0f471abd)
 
 `main.py` (Python 3.13, standard library only) writes one line —
-the wallet's own one-star Yelp review of its owner, 185 characters —
+the wallet's own one-star Yelp review of its owner, 171 characters —
 to `/output/entry.txt`.
 
 Run it:

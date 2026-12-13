@@ -2,25 +2,20 @@
 """Your Wallet's One-Line Yelp Review of Your Spending.
 
 Writes one line, at most 199 characters, to /output/entry.txt:
-a Yelp-style review spoken by the worn-out wallet itself, rating
-the owner who keeps emptying it.
+a Yelp-style review spoken by the worn-out wallet itself.
 """
 
-# Revised: kept the star glyphs up front for Yelp energy and made
-# every detail something only the wallet would know (the loyalty
-# cards it is folded around, the tap, the receipts it literally
-# holds), landing on the receipts turn.
 LINE = (
-    "★☆☆☆☆ He folds me around 14 expired loyalty cards, taps me "
-    "for a $9 oat latte at 6:40am, then calls the $212 concert "
-    "ticket 'an investment in memories' — I hold the receipts, "
-    "literally."
+    "★☆☆☆☆ He calls it 'treating himself': I hold $4.17, three "
+    "subscriptions he hasn't opened since spring, and a 2 a.m. "
+    "air fryer — my stitching is the only savings plan here."
 )
 
 import os
 
 
 def main() -> None:
+    # Revised: validate the gate (1-199 chars, single line) before writing.
     text = LINE.strip()
     assert 1 <= len(text) <= 199, f"line is {len(text)} chars"
     assert "\n" not in text
